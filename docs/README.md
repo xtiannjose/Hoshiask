@@ -17,13 +17,18 @@ New here? Read [setup.md](setup.md) to run the app, then [structure.md](structur
 | [ticket-system-workflow.md](ticket-system-workflow.md) | Plain-language guide for clients, technicians, super users and admins, with a "who can do what" table (also as [PDF](ticket-system-workflow.pdf)) |
 | [report-metrics.md](report-metrics.md) | Authoritative definition of every report number |
 | [adr/](adr/) | Architecture decision records: why field office, retention and backups work as they do |
-| [agents/](agents/) | Working notes for Claude Code: plan and status, issue tracker, triage labels |
+| [workflow/WORKFLOW.md](workflow/WORKFLOW.md) | How we work: the rules every project of the maintainer shares, from Hoshiflow (never edited here) |
+| [CONTEXT.md](CONTEXT.md) | This project's part of the instructions: stack, commands, conventions, additions to the workflow, gotchas |
+| [ROADMAP.md](ROADMAP.md) | Where the project stands and what comes next |
+| [PROMPTS.md](PROMPTS.md) | The docs-check questions and the review search for this project |
+| [agents/](agents/) | Working notes for Claude Code: issue tracker, triage labels, domain docs |
+| [archive/PLAN.md](archive/PLAN.md) | The improvement plan until 2026-12-03: the deep checks, the decisions already made, the steps for a new device |
 | [agents/tooling.md](agents/tooling.md) | The plugins, skills, servers, hooks and tools Claude Code uses here, how to install them, and the Windows and hook quirks |
 | [agents/pending-actions.md](agents/pending-actions.md) | What only the maintainer can do (server steps and merges), with exact steps |
 
 Files that are not prose: [legacy-ticket-import-template.csv](legacy-ticket-import-template.csv).
 
-Also at the repository root: [README.md](../README.md) (the front page), [GLOSSARY.md](../GLOSSARY.md) (the terms used in code, UI text and docs), [CLAUDE.md](../CLAUDE.md) (conventions and architecture in brief), [CONTRIBUTING.md](../CONTRIBUTING.md) and [SECURITY.md](../SECURITY.md) (how to report a problem).
+Also at the repository root: [README.md](../README.md) (the front page), [GLOSSARY.md](../GLOSSARY.md) (the terms used in code, UI text and docs), [CLAUDE.md](../CLAUDE.md) and [AGENTS.md](../AGENTS.md) (what AI agents read first), [CONTRIBUTING.md](../CONTRIBUTING.md) and [SECURITY.md](../SECURITY.md) (how to report a problem).
 
 ## Keeping docs honest
 

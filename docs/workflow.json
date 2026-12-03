@@ -1,0 +1,8 @@
+{
+  "testDirs": ["tests", "resources/js"],
+  "notInRepo": {
+    "docs/agents/plan.md": "moved to docs/archive/PLAN.md on 2026-12-03; the archived plan names its old place",
+    "docs/BACKLOG.md": "the backlog is GitHub Issues (docs/CONTEXT.md section 9)",
+    "docs/archive/BACKLOG-DONE.md": "the backlog is GitHub Issues (docs/CONTEXT.md section 9)"
+  }
+}

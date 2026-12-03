@@ -10,6 +10,8 @@ export default [
             'storage/**',
             'bootstrap/cache/**',
             'tests/e2e/accessibility-visual.spec.js-snapshots/**',
+            // Copies from Hoshiflow, the workflow kit: never edited here (docs/workflow/WORKFLOW.md).
+            'docs/workflow/**',
         ],
     },
     {

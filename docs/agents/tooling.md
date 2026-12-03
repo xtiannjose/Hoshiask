@@ -1,6 +1,6 @@
 # Tooling: plugins, skills, servers, hooks and tools
 
-Everything outside the application code that Claude Code uses on this project, what each piece is for, where it comes from and how to put it back. It was checked against the maintainer's computer on 2026-10-11. The step-by-step setup of a new device is in [plan.md](plan.md), "Continue on a new device"; this file is the inventory behind those steps.
+Everything outside the application code that Claude Code uses on this project, what each piece is for, where it comes from and how to put it back. It was checked against the maintainer's computer on 2026-10-11. The step-by-step setup of a new device is in [PLAN.md](../archive/PLAN.md), "Continue on a new device"; this file is the inventory behind those steps.
 
 When a plugin, skill, server, hook or tool is added or removed, change this file in the same pull request.
 
@@ -37,7 +37,7 @@ Install inside Claude Code, in this order:
 ```
 
 - **caveman** (3.2.0). Answers in short fragments with all the facts kept. Switch it off with "stop caveman" or "normal mode". Anything written into the repository (docs, commits, pull requests, code comments) stays in plain sentences.
-- **ponytail** (5.1.0). Makes the change as small as will do the job, and says what was skipped. `/ponytail-audit` reads the whole repository like the developer who will be paged when it breaks and reports numbered findings. The three deep checks in [plan.md](plan.md) used it.
+- **ponytail** (5.1.0). Makes the change as small as will do the job, and says what was skipped. `/ponytail-audit` reads the whole repository like the developer who will be paged when it breaks and reports numbered findings. The three deep checks in [PLAN.md](../archive/PLAN.md) used it.
 - **watch** (0.3.2). Lets Claude look at a video file or link, for example a screen recording of a bug.
 - **claude-code-setup**. Recommends hooks, skills and servers for a project. Optional.
 
@@ -53,7 +53,7 @@ npx skills add emilkowalski/skills -g
 npx motion-ai                          # interactive: run it yourself in a terminal
 ```
 
-`mattpocock/skills` installs 38 skills. The ones this project's loop relies on (see the phases in [plan.md](plan.md)):
+`mattpocock/skills` installs 38 skills. The ones this project's loop relies on (see the phases in [PLAN.md](../archive/PLAN.md)):
 
 | Step | Skills |
 |---|---|
@@ -131,8 +131,8 @@ These each cost a failed run once.
 None of these are in the repository, so a new device starts without them:
 
 - `.env` and any `.env.e2e`.
-- Claude Code's private notes for the project (`~/.claude/projects/.../memory`). Anything a future session must know belongs in this file, [plan.md](plan.md) or [security.md](../security.md) instead.
-- The globally installed plugins, skills and servers above, which the steps in [plan.md](plan.md) put back.
+- Claude Code's private notes for the project (`~/.claude/projects/.../memory`). Anything a future session must know belongs in this file, [ROADMAP.md](../ROADMAP.md), [CONTEXT.md](../CONTEXT.md) or [security.md](../security.md) instead.
+- The globally installed plugins, skills and servers above, which the steps in [PLAN.md](../archive/PLAN.md), "Continue on a new device", put back.
 
 ## Check that everything is in place
 

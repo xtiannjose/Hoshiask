@@ -11,9 +11,11 @@ export const config = {
   loaded: ["CLAUDE.md", "AGENTS.md", "docs/workflow/WORKFLOW.md", "docs/CONTEXT.md"],
   maxLines: 200,
   maxWords: 5600,
-  // Folders the docs-path check never reads: installed packages, build output, runtime data.
+  // Folders the docs-path check never reads: installed packages, agents' worktrees (a whole
+  // second checkout), build output, runtime data.
   skipDirs: [
     "node_modules",
+    "worktrees",
     "vendor",
     ".git",
     ".next",

@@ -5,6 +5,7 @@
       "Read(.env.testing)",
       "Read(.env.production)",
       "Read(.env.backup)",
+      "Read(.env.e2e)",
       "Edit(./.claude/settings*.json)"
     ]
   },

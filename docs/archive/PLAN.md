@@ -286,7 +286,7 @@ Do the steps in order.
    ```
 
    The full inventory (what each plugin, skill, server, hook and tool is for, and the quirks that cost a failed run once) is in [tooling.md](../agents/tooling.md).
-5. **Start Claude inside the project folder**: `claude` (on Windows PowerShell, `claude.cmd`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once). Starting inside the folder loads `CLAUDE.md`, this plan, and both hooks in `.claude/`.
-6. **Check it works.** Ask Claude: "Read docs/agents/plan.md and tell me where we are." Then run the checks at the end of [tooling.md](../agents/tooling.md) (plugins, servers, skills, the git guard), `composer qa` (about 3 minutes, serial; `php artisan test --parallel` runs just the tests in about 70 seconds) and `npm run qa`.
+5. **Start Claude inside the project folder**: `claude` (on Windows PowerShell, `claude.cmd`, or run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once). Starting inside the folder loads `CLAUDE.md` (with `docs/workflow/WORKFLOW.md` and `docs/CONTEXT.md`) and both hooks in `.claude/`.
+6. **Check it works.** Ask Claude: "Read docs/ROADMAP.md and tell me where we are." Then run the checks at the end of [tooling.md](../agents/tooling.md) (plugins, servers, skills, the git guard), `composer qa` (about 3 minutes, serial; `php artisan test --parallel` runs just the tests in about 70 seconds) and `npm run qa`.
 
 The git guardrail in `.claude/hooks/` protects this repo only. To protect every project on the new device as well, copy `block-dangerous-git.mjs` to `~/.claude/hooks/` and add the same `PreToolUse` entry to `~/.claude/settings.json`.

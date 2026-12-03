@@ -1,6 +1,6 @@
 # Contributing
 
-How a change gets into `main`. To find your way around the code, read [docs/structure.md](docs/structure.md). The words used in code and on screen are in [GLOSSARY.md](GLOSSARY.md). Claude Code reads [CLAUDE.md](CLAUDE.md), which holds the same conventions in brief.
+How a change gets into `main`. To find your way around the code, read [docs/structure.md](docs/structure.md). The words used in code and on screen are in [GLOSSARY.md](GLOSSARY.md). How we work is [docs/workflow/WORKFLOW.md](docs/workflow/WORKFLOW.md), with this project's part in [docs/CONTEXT.md](docs/CONTEXT.md); Claude Code reads both through [CLAUDE.md](CLAUDE.md).
 
 ## Workflow
 
@@ -16,7 +16,7 @@ How a change gets into `main`. To find your way around the code, read [docs/stru
 
 **Commits and pull requests**
 
-- Write the commit message and the pull request title as a plain sentence about behaviour: "Do not create two tickets when the same form is sent twice". No `fix:` or `feat:` prefixes.
+- Commit messages are Conventional Commits with labelled body lines (`What:`, `Where:`, `Why:`, `Change it later in:`), as `docs/workflow/WORKFLOW.md` section 4, step 5 says: `fix(tickets): do not create two tickets when the same form is sent twice (#23)`. Commits before 2026-12-03 are plain sentences.
 - The pull request body has three parts: **Summary** (how it was before, how it is now), **Evidence** (the tests you ran, with counts or measurements) and **Merge Danger** (whether it can be walked back, a one-way or two-way door, and the blast radius: what could break for people).
 - Never commit `.env`, backups, exported files or attachments.
 - Files use LF line endings (`.gitattributes`). A file saved with CRLF fails `vendor/bin/pint --test`.

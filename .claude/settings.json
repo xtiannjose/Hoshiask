@@ -1,4 +1,13 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.testing)",
+      "Read(.env.production)",
+      "Read(.env.backup)",
+      "Edit(./.claude/settings*.json)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {

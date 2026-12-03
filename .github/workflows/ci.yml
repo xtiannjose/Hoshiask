@@ -105,6 +105,10 @@ jobs:
       - name: Lint frontend JavaScript
         run: npm run lint
 
+      - name: Docs checks
+        # The workflow kit's checks (docs/workflow/checks/, docs/CONTEXT.md section 6).
+        run: npm run check:docs
+
       - name: Run frontend unit tests
         run: npm run test:unit
 

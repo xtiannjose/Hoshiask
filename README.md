@@ -74,7 +74,7 @@ Everything is indexed in [docs/README.md](docs/README.md). Start here:
 | Run or write tests | [docs/testing.md](docs/testing.md) |
 | Make a change and get it merged | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Report a security problem | [SECURITY.md](SECURITY.md) |
-| See where the project stands and what is next | [docs/agents/plan.md](docs/agents/plan.md) |
+| See where the project stands and what is next | [docs/ROADMAP.md](docs/ROADMAP.md) |
 
 ## License
 

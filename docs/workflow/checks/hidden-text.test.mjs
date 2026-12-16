@@ -10,8 +10,9 @@ import { config, posix, root } from "./config.mjs";
 // code point and every direction control.
 const HIDDEN = /[\p{Default_Ignorable_Code_Point}\p{Bidi_Control}]/u;
 
-// The instruction files: the root's Markdown, the docs, and the agent, CI and hook settings; not
-// installed packages, agents' worktrees, or the personal settings git ignores.
+// The instruction files: the root's Markdown, the docs, and the agent, CI and hook settings (in
+// Husky's folder or a plain core.hooksPath one, whose hooks have no extension); not installed
+// packages, agents' worktrees, or the personal settings git ignores.
 const SKIP = new Set(["node_modules", "vendor", "worktrees", "settings.local.json"]);
 const walk = (dir) =>
   fs.existsSync(dir)
@@ -23,10 +24,10 @@ const walk = (dir) =>
     : [];
 const files = [
   ...fs.readdirSync(root).filter((name) => name.endsWith(".md")),
-  ...["docs", ".claude", ".github", ".husky"].flatMap((dir) => walk(path.join(root, dir))),
+  ...["docs", ".claude", ".github", ".husky", ".githooks"].flatMap((dir) => walk(path.join(root, dir))),
 ]
   .map((file) => posix(path.relative(root, path.resolve(root, file))))
-  .filter((file) => /\.(md|json|ya?ml|mjs|sh)$|^\.husky\/[^./]+$/.test(file));
+  .filter((file) => /\.(md|json|ya?ml|mjs|sh)$|^\.(husky|githooks)\/[^./]+$/.test(file));
 
 test("the instruction files are found, the files every session loads among them", () => {
   assert.deepEqual(config.loaded.filter((name) => !files.includes(name)), []);

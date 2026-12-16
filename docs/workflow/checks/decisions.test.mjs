@@ -6,8 +6,9 @@ import { config, exists, read, root } from "./config.mjs";
 
 // Every decision says whether it still applies, so a reader who finds one by its ID knows at once
 // whether to follow it or read the one that replaced it. A decision applies in whole or not at
-// all. Each is a file docs/adr/<NNNN>-<slug>.md, cited as ADR-<NNNN>, with a `status:` line in
-// the front matter: Active, or "Replaced by ADR-<NNNN>" (WORKFLOW.md section 4, step 7).
+// all. Each is a file docs/adr/<NNNN>-<slug>.md, cited as ADR-<NNNN> or by its path, with a
+// `status:` line in the front matter: Active, or "Replaced by ADR-<NNNN>" (WORKFLOW.md section 4,
+// step 7).
 const dir = path.join(root, "docs", "adr");
 const names = fs.existsSync(dir)
   ? fs.readdirSync(dir).filter((f) => f.endsWith(".md") && !f.startsWith("_") && f !== "README.md")
@@ -20,6 +21,7 @@ const decisions = names.flatMap((file) => {
   return [{ id: `ADR-${num}`, status: status.trim(), file }];
 });
 const STATUS = /^(?:Active|Replaced by (ADR-\d{4}(?:, ADR-\d{4})*))$/;
+const CITED = /\bADR-(\d{4})\b|(?<![\w./-])docs\/adr\/(\d{4})-/g;
 const num = (id) => Number(id.slice(4));
 
 test("names each decision docs/adr/<NNNN>-<slug>.md", () => {
@@ -65,7 +67,8 @@ test("is cited only by its active decisions in the text every session reads", ()
       .split("\n")
       .slice(0, upTo)
       .forEach((line, i) => {
-        for (const [id] of line.matchAll(/\bADR-\d{4}\b/g)) {
+        for (const [, byId, byPath] of line.matchAll(CITED)) {
+          const id = `ADR-${byId ?? byPath}`;
           const s = status.get(id);
           if (s === undefined) bad.push(`${name}:${i + 1} cites ${id}, which does not exist`);
           else if (s !== "Active")

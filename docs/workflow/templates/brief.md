@@ -30,9 +30,9 @@ Two or three real options, each with what it costs and what it risks. Library be
 
 ## 3. Done when
 
-Each item answers yes or no, with the test or check that proves it.
+Each item answers yes or no, with the test or check that proves it after "Check:". A test is named as in the spec template (`` `file.test.ts` > "test title" ``, "to write:" before one not written yet), so the spec check in `docs/workflow/checks/` finds it; a check that is not a test (CI's job, a screenshot, a read in review) is named in words. Once the brief is built, these items bind like a spec's criteria (`docs/workflow/WORKFLOW.md` section 4, step 2).
 
-- 
+- … Check: `file.test.ts` > "test title".
 
 ## 4. Non-goals
 

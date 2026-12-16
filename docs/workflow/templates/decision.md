@@ -10,7 +10,7 @@ who: Owner, YYYY-MM-DD (where it was decided: a chat, a pull request, a spec's q
 hyphens. Cite it as ADR-<NNNN>. `status` is Active, or "Replaced by ADR-<NNNN>" once a newer
 decision replaces all of it; nothing else in an old file is edited. Delete these comments. -->
 
-One decision, in at most three sentences. The detail goes into the doc it changes (a spec, `docs/CONTEXT.md`), named here. When it replaces older decisions, it ends "This replaces D-xx" and states, or names the doc that holds, every part of them still in force.
+One decision, in at most three sentences. The detail goes into the doc it changes (a spec, `docs/CONTEXT.md`), named here. When it replaces older decisions, it ends "This replaces ADR-<NNNN>" and states, or names the doc that holds, every part of them still in force.
 
 ## Why
 

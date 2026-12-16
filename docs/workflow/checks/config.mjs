@@ -30,11 +30,15 @@ export const config = {
     "test-results",
     "playwright-report",
   ],
-  // docs/ paths named on purpose but not in the repository, each with its reason:
-  // { "<path>": "<why it is not here>" }. A folder covers every file in it.
+  // The folders whose paths the path check follows wherever they are named: the docs, and the
+  // installed packages whose source a spec cites. A project adds its own source folders.
+  pathRoots: ["docs", "node_modules", "vendor"],
+  // Paths named on purpose but not in the repository, each with its reason, such as a planned doc
+  // or a removed file that history names: { "<path>": "<why it is not here>" }. A folder covers
+  // every file in it.
   notInRepo: {},
-  // Files or folders whose docs/ paths point into another repository, each with its reason; the
-  // docs-path check does not read them.
+  // Files or folders whose paths point into another repository, each with its reason; the path
+  // check does not read them.
   linksSkip: {},
   // Where the tests a spec cites live, and how many citations the specs must at least hold, so
   // the spec check fails when its pattern stops matching instead of checking nothing.
